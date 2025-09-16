@@ -6,7 +6,23 @@ use App\Models\Feed;
 use App\Models\Like;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use OpenApi\Annotations as OA;
 
+/**
+ * @OA\Tag(
+ *     name="Likes",
+ *     description="Endpoints to like and unlike feeds"
+ * )
+ *
+ * @OA\Schema(
+ *     schema="LikeStatus",
+ *     type="object",
+ *     required={"liked","like_count","feed_id"},
+ *     @OA\Property(property="liked", type="boolean", example=true),
+ *     @OA\Property(property="like_count", type="integer", example=5),
+ *     @OA\Property(property="feed_id", type="integer", example=123)
+ * )
+ */
 class LikeController extends Controller
 {
     /**
@@ -22,6 +38,38 @@ class LikeController extends Controller
     /**
      * Store a newly created resource in storage.
      * Idempotent "like": creates if missing, no-op if already exists.
+     *
+     * @OA\Post(
+     *     path="/api/likes",
+     *     operationId="likeFeed",
+     *     summary="Like a feed",
+     *     tags={"Likes"},
+     *     security={{"sanctum": {}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             type="object",
+     *             required={"feed_id"},
+     *             @OA\Property(property="feed_id", type="integer", example=123)
+     *         ),
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 type="object",
+     *                 required={"feed_id"},
+     *                 @OA\Property(property="feed_id", type="integer", example=123)
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Like recorded (idempotent)",
+     *         @OA\JsonContent(ref="#/components/schemas/LikeStatus")
+     *     ),
+     *     @OA\Response(response=401, description="Unauthenticated"),
+     *     @OA\Response(response=404, description="Feed not found"),
+     *     @OA\Response(response=422, description="Validation error")
+     * )
      */
     public function store(Request $request)
     {
@@ -65,6 +113,29 @@ class LikeController extends Controller
     /**
      * Remove the specified resource from storage.
      * Idempotent "unlike": deletes if exists, no-op otherwise.
+     *
+     * @OA\Delete(
+     *     path="/api/likes/{id}",
+     *     operationId="unlikeFeed",
+     *     summary="Unlike a feed",
+     *     description="The {id} is the feed ID to be unliked.",
+     *     tags={"Likes"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Feed ID",
+     *         @OA\Schema(type="integer", example=123)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Unlike recorded (idempotent)",
+     *         @OA\JsonContent(ref="#/components/schemas/LikeStatus")
+     *     ),
+     *     @OA\Response(response=401, description="Unauthenticated"),
+     *     @OA\Response(response=404, description="Feed not found")
+     * )
      */
     public function destroy(string $id)
     {
