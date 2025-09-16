@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "Feed API",
+    "_postman_id": "a4f1f6b8-7e6c-4f5e-9c9b-aaaa11112222",
+    "description": "Simple collection for Auth, Feeds and Likes endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/register", "host": ["{{baseUrl}}"], "path": ["api", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"password\",\n  \"password_confirmation\": \"password\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/login", "host": ["{{baseUrl}}"], "path": ["api", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"password\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/logout", "host": ["{{baseUrl}}"], "path": ["api", "logout"] }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feeds",
+      "item": [
+        {
+          "name": "List Feeds",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": {
+              "raw": "{{baseUrl}}/api/feeds?type={{type}}&user_id={{userId}}&per_page={{perPage}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "feeds"],
+              "query": [
+                { "key": "type", "value": "{{type}}", "disabled": true },
+                { "key": "user_id", "value": "{{userId}}", "disabled": true },
+                { "key": "per_page", "value": "{{perPage}}", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Feed",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/feeds/{{feedId}}", "host": ["{{baseUrl}}"], "path": ["api", "feeds", "{{feedId}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Text Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/feeds", "host": ["{{baseUrl}}"], "path": ["api", "feeds"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"text\",\n  \"title\": \"Hello\",\n  \"description\": \"This is a text post\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Image Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/feeds", "host": ["{{baseUrl}}"], "path": ["api", "feeds"] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "type", "value": "image", "type": "text" },
+                { "key": "title", "value": "Sunset", "type": "text" },
+                { "key": "description", "value": "At the beach", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Video Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/feeds", "host": ["{{baseUrl}}"], "path": ["api", "feeds"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"video\",\n  \"title\": \"Trailer\",\n  \"description\": \"Cool trailer\",\n  \"video_url\": \"https://example.com/video.mp4\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/feeds/{{feedId}}", "host": ["{{baseUrl}}"], "path": ["api", "feeds", "{{feedId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title\",\n  \"description\": \"Updated description\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "DELETE",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/feeds/{{feedId}}", "host": ["{{baseUrl}}"], "path": ["api", "feeds", "{{feedId}}"] }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Likes",
+      "item": [
+        {
+          "name": "Like Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/likes", "host": ["{{baseUrl}}"], "path": ["api", "likes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"feed_id\": {{feedId}}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unlike Feed",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "DELETE",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/likes/{{feedId}}", "host": ["{{baseUrl}}"], "path": ["api", "likes", "{{feedId}}"] }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "event": [],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "feedId", "value": "1", "type": "string" },
+    { "key": "type", "value": "", "type": "string" },
+    { "key": "userId", "value": "", "type": "string" },
+    { "key": "perPage", "value": "15", "type": "string" }
+  ]
+}
